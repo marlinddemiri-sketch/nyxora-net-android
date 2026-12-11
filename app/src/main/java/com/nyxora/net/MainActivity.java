@@ -129,6 +129,14 @@ public class MainActivity extends Activity {
         sp.topMargin = 8;
         root.addView(status, sp);
 
+        Button friendsButton = new Button(this);
+        friendsButton.setText("FRIENDS");
+        friendsButton.setOnClickListener(v -> FriendsManager.show(this));
+        LinearLayout.LayoutParams friendsParams =
+            new LinearLayout.LayoutParams(-1, -2);
+        friendsParams.topMargin = 18;
+        root.addView(friendsButton, friendsParams);
+
         section("NETWORK OVERVIEW");
 
         LinearLayout grid1 = row();
