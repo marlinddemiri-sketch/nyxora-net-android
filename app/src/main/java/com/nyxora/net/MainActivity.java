@@ -20,6 +20,7 @@ public class MainActivity extends Activity {
     private LinearLayout root;
     private TextView status, download, upload, ping, connection;
     private TextView cpu, ram, ip, dns, interfaces, received, sent;
+    private TextView deviceModel, deviceAndroid, deviceBrand;
     private long oldRx = -1, oldTx = -1, lastTime = 0;
     private boolean running = true;
     private long previousCpuTotal = 0, previousCpuIdle = 0;
@@ -176,6 +177,17 @@ public class MainActivity extends Activity {
 
         cpu = metric(c5, "CPU USAGE", "--", blue);
         ram = metric(c6, "RAM USAGE", "--", purple);
+
+        section("DEVICE INFORMATION");
+        LinearLayout device = card();
+        root.addView(device);
+        deviceBrand = addInfo(device, "MANUFACTURER");
+        deviceModel = addInfo(device, "PHONE MODEL");
+        deviceAndroid = addInfo(device, "ANDROID VERSION");
+
+        deviceBrand.setText(Build.MANUFACTURER);
+        deviceModel.setText(Build.MODEL);
+        deviceAndroid.setText("Android " + Build.VERSION.RELEASE);
 
         section("NETWORK INFORMATION");
         LinearLayout info = card();
