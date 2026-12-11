@@ -138,6 +138,7 @@ public class MainActivity extends Activity {
         root.addView(friendsButton, friendsParams);
 
         TextView updateStatus = new TextView(this);
+        updateStatus.setText("AUTO UPDATE • Starting...");
         updateStatus.setTextSize(12);
         updateStatus.setTextColor(Color.LTGRAY);
         updateStatus.setPadding(16, 12, 16, 12);
