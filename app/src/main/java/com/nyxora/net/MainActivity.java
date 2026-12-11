@@ -137,6 +137,15 @@ public class MainActivity extends Activity {
         friendsParams.topMargin = 18;
         root.addView(friendsButton, friendsParams);
 
+        TextView updateStatus = new TextView(this);
+        updateStatus.setTextSize(12);
+        updateStatus.setTextColor(Color.LTGRAY);
+        updateStatus.setPadding(16, 12, 16, 12);
+        updateStatus.setBackgroundColor(Color.rgb(21, 28, 44));
+        root.addView(updateStatus,
+            new LinearLayout.LayoutParams(-1, -2));
+        UpdateManager.attachStatus(updateStatus);
+
         section("NETWORK OVERVIEW");
 
         LinearLayout grid1 = row();

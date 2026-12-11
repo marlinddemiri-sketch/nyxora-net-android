@@ -4,6 +4,7 @@ import android.app.*;
 import android.content.*;
 import android.net.Uri;
 import android.os.*;
+import android.widget.TextView;
 import android.content.pm.PackageInstaller;
 import org.json.*;
 import java.io.*;
@@ -11,10 +12,26 @@ import java.net.*;
 
 public class UpdateManager {
 
+    private static TextView statusView;
+    private static String currentStatus = "AUTO UPDATE • Checking...";
+
+    public static void attachStatus(TextView view) {
+        statusView = view;
+        view.setText(currentStatus);
+    }
+
+    private static void setStatus(String status) {
+        currentStatus = status;
+        if (statusView != null) {
+            statusView.post(() -> statusView.setText(status));
+        }
+    }
+
     private static final String API =
         "https://api.github.com/repos/marlinddemiri-sketch/nyxora-net-android/releases/tags/latest";
 
     public static void check(Activity activity) {
+        setStatus("AUTO UPDATE • Checking...");
         new Thread(() -> {
             try {
                 HttpURLConnection c = (HttpURLConnection)
@@ -41,13 +58,20 @@ public class UpdateManager {
                     }
                 }
 
-                if (download == null) return;
+                if (download == null) {
+                    setStatus("AUTO UPDATE • No release found");
+                    return;
+                }
 
                 SharedPreferences prefs =
                     activity.getSharedPreferences("nyxora_updates", 0);
 
-                if (updated.equals(prefs.getString("installed_asset", "")))
+                if (updated.equals(prefs.getString("installed_asset", ""))) {
+                    setStatus("AUTO UPDATE • App is up to date");
                     return;
+                }
+
+                setStatus("AUTO UPDATE • Update available");
 
                 String finalDownload = download;
                 String finalUpdated = updated;
@@ -72,6 +96,8 @@ public class UpdateManager {
 
     private static void downloadAndInstall(
         Activity a, String url, String updated) {
+
+        setStatus("AUTO UPDATE • Downloading...");
 
         new Thread(() -> {
             try {
@@ -136,6 +162,7 @@ public class UpdateManager {
                 PendingIntent pending = PendingIntent.getBroadcast(
                     a, id, callback, flags);
 
+                setStatus("AUTO UPDATE • Waiting for approval");
                 session.commit(pending.getIntentSender());
 
             } catch (Exception e) {
